@@ -1,0 +1,118 @@
+{
+  "manifest_version": 3,
+  "name": "Downloader for Teachable",
+  "description": "Download Teachable course lessons and free previews as MP4, lesson by lesson or the whole course. Fast, private.",
+  "version": "4.0.7",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "downloads",
+    "activeTab",
+    "storage",
+    "notifications",
+    "contextMenus",
+    "tabs",
+    "scripting",
+    "offscreen",
+    "webRequest",
+    "declarativeNetRequest",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "https://api.github.com/*",
+    "https://auth.serp.co/*",
+    "https://vimeo.com/*",
+    "https://*.vimeo.com/*",
+    "https://*.vimeocdn.com/*",
+    "https://*.akamaized.net/*",
+    "https://*.teachable.com/*",
+    "https://*.teachablecdn.com/*",
+    "https://fast.wistia.com/*",
+    "https://fast.wistia.net/*",
+    "https://*.wistia.com/*",
+    "https://*.wistia.net/*",
+    "https://embed-ssl.wistia.com/*",
+    "https://embed-fastly.wistia.com/*",
+    "https://player.hotmart.com/*",
+    "https://*.play.hotmart.com/*",
+    "https://*.hotmart.com/*"
+  ],
+  "background": {
+    "service_worker": "background-enhanced.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.teachable.com/*"
+      ],
+      "js": [
+        "site-config.js",
+        "logger.js",
+        "download-manager.js",
+        "content-bridge.js",
+        "provider-runtime.js",
+        "provider-vimeo-v1.js",
+        "course-runtime.js",
+        "course-engine-wistia-v1.js",
+        "course-engine-hotmart-player-v1.js",
+        "course-platform-teachable-v1.js",
+        "site-adapter.js",
+        "content.js",
+        "player-button.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Downloader for Teachable",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "inject.js",
+        "styles/download-manager.css",
+        "styles/player-button.css"
+      ],
+      "matches": [
+        "https://*.teachable.com/*"
+      ]
+    },
+    {
+      "resources": [
+        "offscreen.html",
+        "offscreen.js"
+      ],
+      "matches": [
+        "https://*.teachable.com/*"
+      ]
+    },
+    {
+      "resources": [
+        "modules/**/*"
+      ],
+      "matches": [
+        "https://*.teachable.com/*"
+      ]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self';",
+    "sandbox": "sandbox allow-scripts allow-forms allow-popups allow-modals; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval'; child-src 'self';"
+  },
+  "side_panel": {
+    "default_path": "course-panel.html"
+  },
+  "optional_host_permissions": [
+    "https://*/*"
+  ]
+}

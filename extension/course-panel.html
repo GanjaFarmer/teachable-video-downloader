@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Course downloader</title>
+    <link rel="stylesheet" href="course-panel.css" />
+  </head>
+  <body>
+    <header class="cp-head">
+      <h1 id="cpTitle">Course</h1>
+      <p id="cpStatus" class="cp-status">Open a course or lesson page, then refresh.</p>
+      <div class="cp-actions">
+        <button id="cpRefresh" type="button">Refresh</button>
+        <button id="cpSelectAll" type="button" disabled>Select all</button>
+        <button id="cpClear" type="button" disabled>Clear</button>
+      </div>
+    </header>
+    <section id="cpEnable" class="cp-enable" hidden>
+      <p>This looks like a school on its own domain. Allow the downloader on <strong id="cpOrigin"></strong>?</p>
+      <button id="cpEnableBtn" type="button">Allow on this site</button>
+    </section>
+    <main id="cpTree" class="cp-tree"></main>
+    <section id="cpAttachments" class="cp-attachments" hidden>
+      <h2>Attachments on this page</h2>
+      <ul id="cpAttachmentList"></ul>
+    </section>
+    <footer class="cp-foot">
+      <button id="cpDownload" type="button" disabled>Download selected</button>
+      <span id="cpCount">0 selected</span>
+    </footer>
+    <script type="module" src="course-panel.js"></script>
+  </body>
+</html>

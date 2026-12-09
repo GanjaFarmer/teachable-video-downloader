@@ -1,0 +1,5 @@
+/* Download manager stylesheet (non-breaking; inline styles still apply) */
+#downloads-container {
+  scrollbar-width: thin;
+}
+
